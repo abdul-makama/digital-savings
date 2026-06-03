@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/*
+ * ════════════════════════════════════════════════════════════════════════
+ *  BEDREES DIGITAL SAVINGS — BRAND THEME
+ *  Fine-tune the hex values below to perfectly match the attached logo.
+ *  Primary = Deep Navy Blue   (the "B" letter)
+ *  Secondary = Growth Green   (the swoosh / "D" letter)
+ * ════════════════════════════════════════════════════════════════════════
+ */
+@theme {
+  /* ── Primary (Navy Blue) ─────────────────────────────────────────── */
+  --color-primary-50:  #E8EEFB;
+  --color-primary-100: #C5D3F5;
+  --color-primary-200: #9BB5EE;
+  --color-primary-300: #6A8FE2;
+  --color-primary-400: #4572D8;
+  --color-primary:     #0D2C6B;   /* ← Main brand navy  — adjust hex to match logo */
+  --color-primary-500: #0D2C6B;
+  --color-primary-600: #0A2358;
+  --color-primary-700: #081A44;
+  --color-primary-800: #051233;
+  --color-primary-900: #030923;
+
+  /* ── Secondary (Growth Green) ────────────────────────────────────── */
+  --color-secondary-50:  #E8F7EB;
+  --color-secondary-100: #C3E9CC;
+  --color-secondary-200: #92D9A7;
+  --color-secondary-300: #5EC87F;
+  --color-secondary-400: #38B85E;
+  --color-secondary:     #1A7C2E;   /* ← Main brand green — adjust hex to match logo */
+  --color-secondary-500: #1A7C2E;
+  --color-secondary-600: #156626;
+  --color-secondary-700: #0F4D1C;
+  --color-secondary-800: #093613;
+  --color-secondary-900: #041F0B;
+
+  /* ── Typography ─────────────────────────────────────────────────── */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
