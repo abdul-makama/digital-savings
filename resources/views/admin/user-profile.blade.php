@@ -47,6 +47,18 @@
                     <div class="text-xs text-secondary-600 font-medium uppercase tracking-wide mb-1">Current Balance</div>
                     <div class="text-2xl font-extrabold text-secondary-700">₦{{ number_format($user->balance, 2) }}</div>
                 </div>
+
+                @if($user->savings_amount || $user->savings_frequency)
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                        <div class="text-xs text-blue-600 font-medium uppercase tracking-wide mb-1">Savings Plan</div>
+                        <div class="text-lg font-bold text-blue-800">
+                            ₦{{ number_format($user->savings_amount ?? 0, 2) }}
+                        </div>
+                        <div class="text-xs text-blue-600 mt-0.5">
+                            {{ $user->savings_frequency ? '/ ' . ucwords(str_replace('-', ' ', $user->savings_frequency)) : 'No frequency set' }}
+                        </div>
+                    </div>
+                @endif
             </dl>
         </div>
 

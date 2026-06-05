@@ -8,6 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Hash;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AdminDashboardController extends Controller
@@ -177,10 +178,12 @@ class AdminDashboardController extends Controller
     public function processManualFunding(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'user_id' => ['required', 'exists:users,id'],
-            'action'  => ['required', 'in:credit,debit'],
-            'amount'  => ['required', 'numeric', 'min:1'],
-            'note'    => ['nullable', 'string', 'max:255'],
+            'user_id'           => ['required', 'exists:users,id'],
+            'action'            => ['required', 'in:credit,debit'],
+            'amount'            => ['required', 'numeric', 'min:1'],
+            'note'              => ['nullable', 'string', 'max:255'],
+            'savings_amount'    => ['nullable', 'numeric', 'min:0'],
+            'savings_frequency' => ['nullable', 'in:daily,weekly,bi-weekly,monthly,6-months,yearly'],
         ]);
 
         $user = User::findOrFail($validated['user_id']);
@@ -199,6 +202,16 @@ class AdminDashboardController extends Controller
             $user->decrement('balance', $amount);
         }
 
+        // Update savings plan if provided
+        $savingsUpdate = array_filter([
+            'savings_amount'    => $validated['savings_amount'] ?? null,
+            'savings_frequency' => $validated['savings_frequency'] ?? null,
+        ], fn($v) => $v !== null);
+
+        if (!empty($savingsUpdate)) {
+            $user->update($savingsUpdate);
+        }
+
         Transaction::create([
             'user_id' => $user->id,
             'type'    => $type,
@@ -208,6 +221,54 @@ class AdminDashboardController extends Controller
         ]);
 
         return back()->with('success', "Balance {$action}ed successfully by ₦" . number_format($amount, 2));
+    }
+
+    public function createUser(): View
+    {
+        return view('admin.create-user');
+    }
+
+    public function storeUser(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name'              => ['required', 'string', 'max:255'],
+            'phone_number'      => ['required', 'string', 'max:20', 'unique:users,phone_number'],
+            'email'             => ['required', 'email', 'max:255', 'unique:users,email'],
+            'address'           => ['required', 'string', 'max:500'],
+            'next_of_kin'       => ['required', 'string', 'max:255'],
+            'password'          => ['required', 'string', 'min:8', 'confirmed'],
+            'savings_amount'    => ['nullable', 'numeric', 'min:0'],
+            'savings_frequency' => ['nullable', 'in:daily,weekly,bi-weekly,monthly,6-months,yearly'],
+            'initial_deposit'   => ['nullable', 'numeric', 'min:0'],
+        ]);
+
+        $user = User::create([
+            'name'              => $validated['name'],
+            'phone_number'      => $validated['phone_number'],
+            'email'             => $validated['email'],
+            'address'           => $validated['address'],
+            'next_of_kin'       => $validated['next_of_kin'],
+            'password'          => Hash::make($validated['password']),
+            'savings_amount'    => $validated['savings_amount'] ?? null,
+            'savings_frequency' => $validated['savings_frequency'] ?? null,
+            'status'            => 'active',
+        ]);
+
+        // Credit initial deposit if provided
+        if (!empty($validated['initial_deposit']) && (float)$validated['initial_deposit'] > 0) {
+            $deposit = (float) $validated['initial_deposit'];
+            $user->increment('balance', $deposit);
+            Transaction::create([
+                'user_id' => $user->id,
+                'type'    => 'deposit',
+                'amount'  => $deposit,
+                'status'  => 'success',
+                'note'    => 'Initial deposit by admin at account creation',
+            ]);
+        }
+
+        return redirect()->route('admin.users.show', $user)
+            ->with('success', "Account for {$user->name} created successfully.");
     }
 
     public function transactionHistory(Request $request): View

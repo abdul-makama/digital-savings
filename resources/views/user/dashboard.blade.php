@@ -78,7 +78,7 @@
 </div>
 
 {{-- ── RECENT TRANSACTIONS ── --}}
-<div class="bg-white rounded-2xl border border-gray-100 shadow-sm">
+<div class="bg-white rounded-2xl border border-gray-100 shadow-sm mb-6">
     <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
         <h2 class="font-bold text-primary-800">Recent Transactions</h2>
         <a href="{{ route('user.transactions') }}" class="text-sm text-secondary-600 hover:text-secondary-700 font-medium">View All →</a>
@@ -128,4 +128,76 @@
         </div>
     @endif
 </div>
+
+{{-- ── SAVINGS PLAN ── --}}
+<div class="bg-white rounded-2xl border border-gray-100 shadow-sm">
+    <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+        <div>
+            <h2 class="font-bold text-primary-800">My Savings Plan</h2>
+            <p class="text-xs text-gray-400 mt-0.5">Set how much you plan to save and how often.</p>
+        </div>
+        @if($user->savings_amount && $user->savings_frequency)
+            <div class="hidden sm:flex items-center gap-2 bg-secondary-50 border border-secondary-200 text-secondary-700 text-sm px-3 py-1.5 rounded-lg">
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span class="font-semibold">₦{{ number_format($user->savings_amount, 2) }}</span>
+                <span class="text-secondary-500">/ {{ ucwords(str_replace('-', ' ', $user->savings_frequency)) }}</span>
+            </div>
+        @endif
+    </div>
+
+    <div class="p-6">
+        @if($user->savings_amount && $user->savings_frequency)
+            <div class="mb-5 p-4 bg-secondary-50 rounded-xl border border-secondary-100 flex items-center gap-4 sm:hidden">
+                <svg class="w-8 h-8 text-secondary-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <div>
+                    <p class="text-sm font-semibold text-secondary-700">Current Plan</p>
+                    <p class="text-xs text-secondary-600">₦{{ number_format($user->savings_amount, 2) }} / {{ ucwords(str_replace('-', ' ', $user->savings_frequency)) }}</p>
+                </div>
+            </div>
+        @endif
+
+        <form method="POST" action="{{ route('user.savings.update') }}">
+            @csrf
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                    <label for="savings_amount" class="block text-sm font-medium text-gray-700 mb-1">
+                        Savings Amount (₦) <span class="text-red-500">*</span>
+                    </label>
+                    <input type="number" name="savings_amount" id="savings_amount"
+                           step="0.01" min="1" required
+                           value="{{ old('savings_amount', $user->savings_amount) }}"
+                           class="w-full border-gray-300 rounded-lg focus:ring-primary-500 focus:border-primary-500 @error('savings_amount') border-red-400 @enderror"
+                           placeholder="e.g. 5000">
+                    @error('savings_amount')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                </div>
+                <div>
+                    <label for="savings_frequency" class="block text-sm font-medium text-gray-700 mb-1">
+                        How Often? <span class="text-red-500">*</span>
+                    </label>
+                    <select name="savings_frequency" id="savings_frequency" required
+                            class="w-full border-gray-300 rounded-lg focus:ring-primary-500 focus:border-primary-500 @error('savings_frequency') border-red-400 @enderror">
+                        <option value="">-- Select frequency --</option>
+                        <option value="daily"     {{ old('savings_frequency', $user->savings_frequency) == 'daily'     ? 'selected' : '' }}>Daily</option>
+                        <option value="weekly"    {{ old('savings_frequency', $user->savings_frequency) == 'weekly'    ? 'selected' : '' }}>Weekly</option>
+                        <option value="bi-weekly" {{ old('savings_frequency', $user->savings_frequency) == 'bi-weekly' ? 'selected' : '' }}>Bi-Weekly (Every 2 Weeks)</option>
+                        <option value="monthly"   {{ old('savings_frequency', $user->savings_frequency) == 'monthly'   ? 'selected' : '' }}>Monthly</option>
+                        <option value="6-months"  {{ old('savings_frequency', $user->savings_frequency) == '6-months'  ? 'selected' : '' }}>Every 6 Months</option>
+                        <option value="yearly"    {{ old('savings_frequency', $user->savings_frequency) == 'yearly'    ? 'selected' : '' }}>Yearly</option>
+                    </select>
+                    @error('savings_frequency')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                </div>
+            </div>
+            <div class="mt-5">
+                <button type="submit" class="w-full sm:w-auto bg-primary-800 hover:bg-primary-700 text-white font-semibold px-8 py-2.5 rounded-lg transition-colors">
+                    Save Plan
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
 @endsection
+

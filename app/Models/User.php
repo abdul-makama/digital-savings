@@ -19,6 +19,8 @@ class User extends Authenticatable
         'next_of_kin',
         'password',
         'balance',
+        'savings_amount',
+        'savings_frequency',
         'is_admin',
         'status',
     ];
@@ -31,10 +33,11 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
-            'password'          => 'hashed',
-            'balance'           => 'decimal:2',
-            'is_admin'          => 'boolean',
+            'email_verified_at'  => 'datetime',
+            'password'           => 'hashed',
+            'balance'            => 'decimal:2',
+            'savings_amount'     => 'decimal:2',
+            'is_admin'           => 'boolean',
         ];
     }
 

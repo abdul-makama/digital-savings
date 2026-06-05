@@ -32,7 +32,16 @@
                 <span class="text-sm text-gray-400 font-normal ml-2">— results for "{{ $search }}"</span>
             @endif
         </h2>
-        <div class="text-xs text-gray-400">{{ $users->total() }} total</div>
+        <div class="flex items-center gap-3">
+            <div class="text-xs text-gray-400">{{ $users->total() }} total</div>
+            <a href="{{ route('admin.users.create') }}"
+               class="inline-flex items-center gap-2 bg-secondary-600 hover:bg-secondary-500 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                Create Member
+            </a>
+        </div>
     </div>
 
     @if($users->isEmpty())

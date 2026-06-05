@@ -93,4 +93,16 @@ class UserDashboardController extends Controller
 
         return view('user.transactions', compact('user', 'transactions'));
     }
+
+    public function updateSavingsSettings(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'savings_amount'    => ['required', 'numeric', 'min:1'],
+            'savings_frequency' => ['required', 'in:daily,weekly,bi-weekly,monthly,6-months,yearly'],
+        ]);
+
+        Auth::user()->update($validated);
+
+        return back()->with('success', 'Your savings plan has been updated successfully!');
+    }
 }

@@ -44,6 +44,7 @@ Route::middleware('auth')->prefix('dashboard')->name('user.')->group(function ()
     Route::get('/withdraw', [UserDashboardController::class, 'withdrawPage'])->name('withdraw');
     Route::post('/withdraw', [UserDashboardController::class, 'submitWithdraw'])->name('withdraw.submit');
     Route::get('/transactions', [UserDashboardController::class, 'transactions'])->name('transactions');
+    Route::post('/savings-settings', [UserDashboardController::class, 'updateSavingsSettings'])->name('savings.update');
 });
 
 /*
@@ -56,6 +57,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     // User Management
     Route::get('/users', [AdminDashboardController::class, 'users'])->name('users');
+    Route::get('/users/create', [AdminDashboardController::class, 'createUser'])->name('users.create');
+    Route::post('/users/create', [AdminDashboardController::class, 'storeUser'])->name('users.store');
     Route::get('/users/{user}', [AdminDashboardController::class, 'userProfile'])->name('users.show');
     Route::post('/users/{user}/adjust', [AdminDashboardController::class, 'adjustBalance'])->name('users.adjust');
 
