@@ -37,18 +37,14 @@
             <div class="space-y-5">
                 {{-- Amount --}}
                 <div>
-                    <label for="amount" class="block text-sm font-semibold text-gray-700 mb-1.5">
-                        Amount to Withdraw (₦)
-                    </label>
+                    <label for="amount">Amount to Withdraw (₦)</label>
                     <div class="relative">
-                        <span class="absolute left-3 top-1/2 -translate-y-1/2 font-bold text-gray-500 text-sm">₦</span>
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-gray-400 text-sm pointer-events-none">₦</span>
                         <input type="number" id="amount" name="amount"
                                value="{{ old('amount') }}"
-                               min="500"
-                               max="{{ $user->balance }}"
-                               step="0.01"
+                               min="500" max="{{ $user->balance }}" step="0.01"
                                placeholder="Amount to withdraw"
-                               class="w-full rounded-lg border @error('amount') border-red-400 bg-red-50 @else border-gray-300 @enderror pl-8 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-500 transition"
+                               class="pl-8 @error('amount') border-red-400 @enderror"
                                required>
                     </div>
                     @error('amount')
@@ -62,11 +58,11 @@
 
                 {{-- Bank Name --}}
                 <div>
-                    <label for="bank_name" class="block text-sm font-semibold text-gray-700 mb-1.5">Bank Name</label>
+                    <label for="bank_name">Bank Name</label>
                     <input type="text" id="bank_name" name="bank_name"
                            value="{{ old('bank_name') }}"
                            placeholder="e.g. First Bank, GTBank, Opay"
-                           class="w-full rounded-lg border @error('bank_name') border-red-400 bg-red-50 @else border-gray-300 @enderror px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-500 transition"
+                           class="@error('bank_name') border-red-400 @enderror"
                            required>
                     @error('bank_name')
                         <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
@@ -75,12 +71,12 @@
 
                 {{-- Account Number --}}
                 <div>
-                    <label for="account_number" class="block text-sm font-semibold text-gray-700 mb-1.5">Account Number</label>
+                    <label for="account_number">Account Number</label>
                     <input type="text" id="account_number" name="account_number"
                            value="{{ old('account_number') }}"
                            placeholder="10-digit account number"
                            maxlength="20"
-                           class="w-full rounded-lg border @error('account_number') border-red-400 bg-red-50 @else border-gray-300 @enderror px-4 py-3 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-secondary-500 transition"
+                           class="font-mono @error('account_number') border-red-400 @enderror"
                            required>
                     @error('account_number')
                         <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
@@ -89,11 +85,11 @@
 
                 {{-- Account Name --}}
                 <div>
-                    <label for="account_name" class="block text-sm font-semibold text-gray-700 mb-1.5">Account Name</label>
+                    <label for="account_name">Account Name</label>
                     <input type="text" id="account_name" name="account_name"
                            value="{{ old('account_name') }}"
                            placeholder="Name on your bank account"
-                           class="w-full rounded-lg border @error('account_name') border-red-400 bg-red-50 @else border-gray-300 @enderror px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-500 transition"
+                           class="@error('account_name') border-red-400 @enderror"
                            required>
                     @error('account_name')
                         <p class="mt-1 text-xs text-red-600">{{ $message }}</p>

@@ -76,9 +76,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
                             <label for="action" class="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wide">Action</label>
-                            <select id="action" name="action"
-                                    class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-500 transition"
-                                    required>
+                            <select id="action" name="action" required>
                                 <option value="credit" {{ old('action') === 'credit' ? 'selected' : '' }}>Credit (Add Funds)</option>
                                 <option value="debit"  {{ old('action') === 'debit'  ? 'selected' : '' }}>Debit (Deduct Funds)</option>
                             </select>
@@ -94,7 +92,7 @@
                                        value="{{ old('amount') }}"
                                        min="1" step="0.01"
                                        placeholder="0.00"
-                                       class="w-full rounded-lg border @error('amount') border-red-400 bg-red-50 @else border-gray-300 @enderror pl-7 pr-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-500 transition"
+                                       class="pl-8 @error('amount') border-red-400 @enderror"
                                        required>
                             </div>
                             @error('amount')
@@ -105,8 +103,7 @@
                             <label for="note" class="block text-xs font-semibold text-gray-600 mb-1.5 uppercase tracking-wide">Note (optional)</label>
                             <input type="text" id="note" name="note"
                                    value="{{ old('note') }}"
-                                   placeholder="Reason for adjustment"
-                                   class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-500 transition">
+                                   placeholder="Reason for adjustment">
                         </div>
                     </div>
 

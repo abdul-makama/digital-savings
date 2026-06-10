@@ -36,24 +36,15 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="bg-white rounded-lg p-4 border border-secondary-100">
                 <div class="text-xs font-medium text-gray-400 uppercase tracking-wide mb-1">Bank Name</div>
-                <div class="font-bold text-primary-800 text-sm">
-                    {{-- TODO: Replace with your actual bank name --}}
-                    [BANK NAME HERE]
-                </div>
+                <div class="font-bold text-primary-800 text-sm">[BANK NAME HERE]</div>
             </div>
             <div class="bg-white rounded-lg p-4 border border-secondary-100">
                 <div class="text-xs font-medium text-gray-400 uppercase tracking-wide mb-1">Account Number</div>
-                <div class="font-bold text-primary-800 text-sm font-mono tracking-widest">
-                    {{-- TODO: Replace with your actual account number --}}
-                    [ACCT NO. HERE]
-                </div>
+                <div class="font-bold text-primary-800 text-sm font-mono tracking-widest">[ACCT NO. HERE]</div>
             </div>
             <div class="bg-white rounded-lg p-4 border border-secondary-100">
                 <div class="text-xs font-medium text-gray-400 uppercase tracking-wide mb-1">Account Name</div>
-                <div class="font-bold text-primary-800 text-sm">
-                    {{-- TODO: Replace with actual account name --}}
-                    [ACCOUNT NAME HERE]
-                </div>
+                <div class="font-bold text-primary-800 text-sm">[ACCOUNT NAME HERE]</div>
             </div>
         </div>
         <p class="text-xs text-secondary-700 mt-3 font-medium">
@@ -71,17 +62,14 @@
             <div class="space-y-5">
                 {{-- Amount --}}
                 <div>
-                    <label for="amount" class="block text-sm font-semibold text-gray-700 mb-1.5">
-                        Amount Transferred (₦)
-                    </label>
+                    <label for="amount">Amount Transferred (₦)</label>
                     <div class="relative">
-                        <span class="absolute left-3 top-1/2 -translate-y-1/2 font-bold text-gray-500 text-sm">₦</span>
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-gray-400 text-sm pointer-events-none">₦</span>
                         <input type="number" id="amount" name="amount"
                                value="{{ old('amount') }}"
-                               min="100"
-                               step="0.01"
+                               min="100" step="0.01"
                                placeholder="Enter exact amount transferred"
-                               class="w-full rounded-lg border @error('amount') border-red-400 bg-red-50 @else border-gray-300 @enderror pl-8 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-500 transition"
+                               class="pl-8 @error('amount') border-red-400 @enderror"
                                required>
                     </div>
                     @error('amount')
@@ -92,9 +80,7 @@
 
                 {{-- Receipt Upload --}}
                 <div>
-                    <label for="receipt" class="block text-sm font-semibold text-gray-700 mb-1.5">
-                        Upload Transfer Receipt
-                    </label>
+                    <label for="receipt">Upload Transfer Receipt</label>
                     <div class="border-2 border-dashed @error('receipt') border-red-400 @else border-gray-200 @enderror rounded-xl p-6 text-center hover:border-secondary-400 transition-colors cursor-pointer"
                          onclick="document.getElementById('receipt').click()">
                         <svg class="h-10 w-10 text-gray-300 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">

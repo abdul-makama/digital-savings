@@ -20,11 +20,11 @@
                 <div class="space-y-5">
                     {{-- Full Name --}}
                     <div>
-                        <label for="name" class="block text-sm font-semibold text-gray-700 mb-1.5">Full Name</label>
+                        <label for="name">Full Name</label>
                         <input type="text" id="name" name="name"
                                value="{{ old('name') }}"
                                placeholder="e.g. Aminu Ibrahim"
-                               class="w-full rounded-lg border @error('name') border-red-400 bg-red-50 @else border-gray-300 @enderror px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition"
+                               class="@error('name') border-red-400 @enderror"
                                required>
                         @error('name')
                             <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
@@ -33,11 +33,11 @@
 
                     {{-- Phone --}}
                     <div>
-                        <label for="phone_number" class="block text-sm font-semibold text-gray-700 mb-1.5">Phone Number</label>
+                        <label for="phone_number">Phone Number</label>
                         <input type="tel" id="phone_number" name="phone_number"
                                value="{{ old('phone_number') }}"
                                placeholder="e.g. 08012345678"
-                               class="w-full rounded-lg border @error('phone_number') border-red-400 bg-red-50 @else border-gray-300 @enderror px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-500 transition"
+                               class="@error('phone_number') border-red-400 @enderror"
                                required>
                         @error('phone_number')
                             <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
@@ -46,11 +46,11 @@
 
                     {{-- Email --}}
                     <div>
-                        <label for="email" class="block text-sm font-semibold text-gray-700 mb-1.5">Email Address</label>
+                        <label for="email">Email Address</label>
                         <input type="email" id="email" name="email"
                                value="{{ old('email') }}"
                                placeholder="you@example.com"
-                               class="w-full rounded-lg border @error('email') border-red-400 bg-red-50 @else border-gray-300 @enderror px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-500 transition"
+                               class="@error('email') border-red-400 @enderror"
                                required>
                         @error('email')
                             <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
@@ -59,10 +59,10 @@
 
                     {{-- Address --}}
                     <div>
-                        <label for="address" class="block text-sm font-semibold text-gray-700 mb-1.5">Home Address</label>
+                        <label for="address">Home Address</label>
                         <textarea id="address" name="address" rows="2"
                                   placeholder="Your full residential address"
-                                  class="w-full rounded-lg border @error('address') border-red-400 bg-red-50 @else border-gray-300 @enderror px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-500 transition resize-none"
+                                  class="@error('address') border-red-400 @enderror"
                                   required>{{ old('address') }}</textarea>
                         @error('address')
                             <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
@@ -71,11 +71,11 @@
 
                     {{-- Next of Kin --}}
                     <div>
-                        <label for="next_of_kin" class="block text-sm font-semibold text-gray-700 mb-1.5">Next of Kin</label>
+                        <label for="next_of_kin">Next of Kin</label>
                         <input type="text" id="next_of_kin" name="next_of_kin"
                                value="{{ old('next_of_kin') }}"
                                placeholder="Full name of next of kin"
-                               class="w-full rounded-lg border @error('next_of_kin') border-red-400 bg-red-50 @else border-gray-300 @enderror px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-500 transition"
+                               class="@error('next_of_kin') border-red-400 @enderror"
                                required>
                         @error('next_of_kin')
                             <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
@@ -84,10 +84,10 @@
 
                     {{-- Password --}}
                     <div>
-                        <label for="password" class="block text-sm font-semibold text-gray-700 mb-1.5">Password</label>
+                        <label for="password">Password</label>
                         <input type="password" id="password" name="password"
                                placeholder="Min. 8 characters"
-                               class="w-full rounded-lg border @error('password') border-red-400 bg-red-50 @else border-gray-300 @enderror px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-500 transition"
+                               class="@error('password') border-red-400 @enderror"
                                required>
                         @error('password')
                             <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
@@ -96,10 +96,9 @@
 
                     {{-- Confirm Password --}}
                     <div>
-                        <label for="password_confirmation" class="block text-sm font-semibold text-gray-700 mb-1.5">Confirm Password</label>
+                        <label for="password_confirmation">Confirm Password</label>
                         <input type="password" id="password_confirmation" name="password_confirmation"
                                placeholder="Re-enter your password"
-                               class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-500 transition"
                                required>
                     </div>
                 </div>

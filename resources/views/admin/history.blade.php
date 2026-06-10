@@ -8,15 +8,15 @@
     <div class="p-4 sm:p-6 border-b border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <form method="GET" action="{{ route('admin.history') }}" class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
             <input type="text" name="search" value="{{ request('search') }}" placeholder="Search user..."
-                   class="border-gray-300 rounded-lg text-sm focus:ring-primary-500 focus:border-primary-500 w-full sm:w-64">
+                   class="w-full sm:w-64">
 
-            <select name="type" class="border-gray-300 rounded-lg text-sm focus:ring-primary-500 focus:border-primary-500">
+            <select name="type">
                 <option value="">All Types</option>
                 <option value="deposit" {{ request('type') == 'deposit' ? 'selected' : '' }}>Deposit</option>
                 <option value="withdrawal" {{ request('type') == 'withdrawal' ? 'selected' : '' }}>Withdrawal</option>
             </select>
 
-            <select name="status" class="border-gray-300 rounded-lg text-sm focus:ring-primary-500 focus:border-primary-500">
+            <select name="status">
                 <option value="">All Statuses</option>
                 <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Pending</option>
                 <option value="success" {{ request('status') == 'success' ? 'selected' : '' }}>Success</option>

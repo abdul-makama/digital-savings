@@ -10,7 +10,7 @@
         <input type="text" name="search"
                value="{{ $search }}"
                placeholder="Search by name, phone, or email..."
-               class="flex-1 rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-500 transition">
+               class="flex-1">
         <button type="submit"
                 class="px-5 py-2.5 bg-primary-800 hover:bg-primary-700 text-white rounded-lg text-sm font-semibold transition-colors">
             Search

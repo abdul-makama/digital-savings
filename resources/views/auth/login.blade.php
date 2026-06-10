@@ -19,25 +19,22 @@
 
                 <div class="space-y-5">
                     <div>
-                        <label for="login" class="block text-sm font-semibold text-gray-700 mb-1.5">
-                            Email Address or Phone Number
-                        </label>
+                        <label for="login">Email Address or Phone Number</label>
                         <input type="text" id="login" name="login"
                                value="{{ old('login') }}"
                                placeholder="Email or phone number"
-                               class="w-full rounded-lg border @error('login') border-red-400 bg-red-50 @else border-gray-300 @enderror px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-500 transition"
-                               autofocus
-                               required>
+                               class="@error('login') border-red-400 @enderror"
+                               autofocus required>
                         @error('login')
                             <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div>
-                        <label for="password" class="block text-sm font-semibold text-gray-700 mb-1.5">Password</label>
+                        <label for="password">Password</label>
                         <input type="password" id="password" name="password"
                                placeholder="Your password"
-                               class="w-full rounded-lg border @error('password') border-red-400 bg-red-50 @else border-gray-300 @enderror px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-500 transition"
+                               class="@error('password') border-red-400 @enderror"
                                required>
                         @error('password')
                             <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
@@ -46,8 +43,8 @@
 
                     <div class="flex items-center gap-2">
                         <input type="checkbox" id="remember" name="remember"
-                               class="w-4 h-4 rounded border-gray-300 text-secondary-600">
-                        <label for="remember" class="text-sm text-gray-600">Remember me</label>
+                               class="!w-4 !h-4 !rounded !border-gray-300 text-secondary-600 !bg-white !shadow-none !ring-0 !py-0 !px-0">
+                        <label for="remember" class="!mb-0 text-sm font-normal text-gray-600">Remember me</label>
                     </div>
                 </div>
 
